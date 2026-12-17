@@ -6,7 +6,7 @@ Chào cậu! Đây là trang web ôn tập trắc nghiệm từng phần môn **
 
 ## 🔗 Link vào làm bài trực tiếp
 
-👉 **Bấm vào đây để bắt đầu ôn tập:** [THAY_BẰNG_LINK_GITHUB_PAGES_CỦA_CẬU]
+👉 **Bấm vào đây để bắt đầu ôn tập:** (https://viluuaerotech-source.github.io/Triet/)
 
 ---
 
