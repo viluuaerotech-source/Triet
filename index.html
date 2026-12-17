@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Triết Học Mác - Lênin | Trắc Nghiệm Theo Từng Phần</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand" id="btn-home-logo" role="button" tabindex="0">
+        <span class="brand-badge">MLN</span>
+        <div>
+          <h1>Ôn Tập Triết Học Mác – Lênin</h1>
+          <p class="brand-sub">Hệ thống trắc nghiệm ôn từng phần &amp; Review giải thích chi tiết</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-back-home" class="btn btn-ghost hidden">← Danh sách phần</button>
+        <button id="btn-reset-progress" class="btn btn-outline-danger" title="Xóa lịch sử điểm đã lưu">
+          Xóa tiến độ
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- MÀN HÌNH 1: CHỌN PHẦN ÔN TẬP -->
+    <section id="view-home" class="view">
+      <div class="hero-card">
+        <div class="hero-text">
+          <h2>Lộ trình ôn tập từng phần theo Giáo trình &amp; Đề cương</h2>
+          <p>
+            Chọn từng mảng kiến thức để làm bài ôn luyện. Mọi ý có đánh dấu
+            <span class="tag tag-exam">CÓ THI</span>,
+            <span class="tag tag-core">TRỌNG TÂM</span>,
+            <span class="tag tag-note">*NOTE ĐỀ CƯƠNG</span> và
+            <span class="tag tag-notexam">MỤC KO THI (ĐỀ CƯƠNG)</span>
+            đều được gắn nhãn rõ ràng.
+          </p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-pill">
+            <span class="stat-num" id="stat-total-questions">0</span>
+            <span class="stat-label">Tổng câu hỏi</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num" id="stat-completed-sections">0/7</span>
+            <span class="stat-label">Phần đã làm</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <label class="toggle-control">
+          <input type="checkbox" id="chk-priority-only" />
+          <span>Chỉ lọc câu <strong>CÓ THI / TRỌNG TÂM / *NOTE</strong> (bỏ qua câu mở rộng &amp; mục ko thi)</span>
+        </label>
+        <label class="toggle-control">
+          <input type="checkbox" id="chk-shuffle" />
+          <span>Xáo trộn thứ tự câu hỏi khi bắt đầu</span>
+        </label>
+      </div>
+
+      <div id="sections-grid" class="sections-grid">
+        <!-- Render bằng JavaScript -->
+      </div>
+    </section>
+
+    <!-- MÀN HÌNH 2: LÀM TRẮC NGHIỆM -->
+    <section id="view-quiz" class="view hidden">
+      <div class="quiz-header-card">
+        <div>
+          <span class="section-kicker" id="quiz-section-code"></span>
+          <h2 id="quiz-section-title"></h2>
+        </div>
+        <div class="quiz-meta">
+          <span id="quiz-progress-text" class="progress-badge">Câu 1 / 10</span>
+          <button id="btn-toggle-cheatsheet" class="btn btn-secondary">
+            📌 Xem ghi chú trọng tâm phần này
+          </button>
+        </div>
+      </div>
+
+      <div id="cheatsheet-box" class="cheatsheet-box hidden">
+        <h3>Ghi chú trọng tâm &amp; Đánh dấu quan trọng cần nhớ</h3>
+        <ul id="cheatsheet-list"></ul>
+      </div>
+
+      <div class="progress-track">
+        <div id="quiz-progress-bar" class="progress-fill" style="width: 0%"></div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="question-stage">
+          <div class="question-card">
+            <div class="question-top">
+              <span id="q-number" class="q-number">Câu 1</span>
+              <span id="q-tag" class="tag"></span>
+            </div>
+            <h3 id="q-text" class="q-text"></h3>
+            <div id="q-options" class="options-list"></div>
+          </div>
+
+          <div class="quiz-nav-actions">
+            <button id="btn-prev" class="btn btn-secondary">← Câu trước</button>
+            <div class="nav-right-group">
+              <button id="btn-next" class="btn btn-primary">Câu tiếp →</button>
+              <button id="btn-submit" class="btn btn-success">Nộp bài &amp; Xem Review</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="navigator-card">
+          <h4>Bảng câu hỏi</h4>
+          <p class="nav-hint">
+            Đã trả lời: <strong id="nav-answered-count">0</strong> / <span id="nav-total-count">0</span>
+          </p>
+          <div id="question-navigator" class="navigator-grid"></div>
+          <div class="nav-legend">
+            <span><i class="dot dot-current"></i> Đang xem</span>
+            <span><i class="dot dot-answered"></i> Đã chọn</span>
+            <span><i class="dot dot-empty"></i> Chưa làm</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MÀN HÌNH 3: REVIEW KẾT QUẢ CHI TIẾT -->
+    <section id="view-review" class="view hidden">
+      <div class="review-summary-card">
+        <div class="review-title-block">
+          <span class="section-kicker" id="review-section-code"></span>
+          <h2 id="review-section-title"></h2>
+          <p id="review-verdict" class="review-verdict"></p>
+        </div>
+
+        <div class="review-metrics">
+          <div class="metric-box metric-score">
+            <span class="metric-val" id="res-score">0.0</span>
+            <span class="metric-lbl">Điểm (thang 10)</span>
+          </div>
+          <div class="metric-box metric-correct">
+            <span class="metric-val" id="res-correct">0</span>
+            <span class="metric-lbl">Câu đúng</span>
+          </div>
+          <div class="metric-box metric-wrong">
+            <span class="metric-val" id="res-wrong">0</span>
+            <span class="metric-lbl">Câu sai</span>
+          </div>
+          <div class="metric-box metric-blank">
+            <span class="metric-val" id="res-blank">0</span>
+            <span class="metric-lbl">Bỏ trống</span>
+          </div>
+        </div>
+
+        <div class="review-actions">
+          <button id="btn-retry-wrong" class="btn btn-warning hidden">
+            🔁 Làm lại riêng các câu sai
+          </button>
+          <button id="btn-retry-section" class="btn btn-primary">↻ Làm lại toàn bộ phần này</button>
+          <button id="btn-review-home" class="btn btn-secondary">← Chọn phần khác</button>
+        </div>
+      </div>
+
+      <div class="review-filter-bar">
+        <button class="filter-tab active" data-filter="all">Tất cả câu hỏi</button>
+        <button class="filter-tab" data-filter="wrong">Chỉ xem câu SAI &amp; bỏ trống</button>
+        <button class="filter-tab" data-filter="correct">Chỉ xem câu ĐÚNG</button>
+      </div>
+
+      <div id="review-list" class="review-list">
+        <!-- Render chi tiết đúng/sai từng câu -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Biên soạn dựa trên Giáo trình Triết học Mác – Lênin (NXB CTQG Sự thật, 2021), Đề cương ôn tập &amp; Ngân hàng câu hỏi Chương 1–3.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
